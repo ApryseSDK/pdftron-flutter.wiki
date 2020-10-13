@@ -40,7 +40,7 @@ Future<PTRect> getPageCropBox(int pageNumber) {
   }
 ```
 
-The `options.dart` file contains constants. For this exercise, We add a new class called `PTRect` in this file, for easier access of information.
+The `options.dart` file contains constants and classes for convenience. For this exercise, We add a new class called `PTRect` in this file, for easier access of information.
 
 ```dart
 class PTRect {
@@ -48,11 +48,11 @@ class PTRect {
   PTRect(this.x1, this.y1, this.x2, this.y2, this.width, this.height);
 
   factory PTRect.fromJson(dynamic json) {
-    return PTRect(getInt(json['x1']), getInt(json['y1']), getInt(json['x2']), getInt(json['y2']), getInt(json['width']), getInt(json['height']));
+    return PTRect(getDouble(json['x1']), getDouble(json['y1']), getDouble(json['x2']), getDouble(json['y2']), getDouble(json['width']), getDouble(json['height']));
   }
 
   // a helper for JSON number decoding
-  static getInt(dynamic value) {
+  static getDouble(dynamic value) {
     if (value is int) {
       return value.toDouble();
     } else {
@@ -114,7 +114,7 @@ Open the `ios/FlutterDocumentView.m` file and add a new case for the new functio
 ```
 
 #### Option 3
-You would like the new function implemented for both version, and the functionality relies no further than a [`PTDocumentViewController`](https://www.pdftron.com/api/ios/Classes/PTDocumentViewController.html). Note that this option is only for convenience and easier maintainence, and you could always just use Option 1 and/or Option 2.
+You would like the new function implemented for both version. Note that this option is only for convenience and easier maintenance, and you could always just use Option 1 and/or Option 2.
 
 Open the `ios/PluginUtils.m` file and add a new case for the new function to `handleMethodCall`:
 
@@ -189,7 +189,7 @@ In the same file `ios/FlutterDocumentView.m`, implement the new function:
 - (void)getPageCropBox:(NSNumber *)pageNumber resultToken:(FlutterResult)result
 {
     NSError *error;
-    [documentViewController.pdfViewCtrl DocLock:YES withBlock:^(PTPDFDoc * _Nullable doc) {
+    [self.documentViewController.pdfViewCtrl DocLock:YES withBlock:^(PTPDFDoc * _Nullable doc) {
         if([doc HasDownloader])
         {
             // too soon
@@ -224,7 +224,7 @@ In the same file `ios/FlutterDocumentView.m`, implement the new function:
 ```
 
 #### Option 3
-You would like the new function implemented for both version, and the functionality relies no further than a [`PTDocumentViewController`](https://www.pdftron.com/api/ios/Classes/PTDocumentViewController.html).
+You would like the new function implemented for both version.
 
 In the same file `ios/PluginUtils.m`, implement the new function:
 
@@ -285,6 +285,7 @@ First, define the function and argument constants in `java/com/pdftron/pdftronfl
     ...
 ``` 
 Then, you have 3 options:
+
 #### Option 1
 You would like the new function implemented for the plugin version.
 
@@ -323,7 +324,7 @@ You would like the new function implemented for the widget version.
 Open the `/android/src/main/java/com/pdftron/pdftronflutter/FlutterDocumentView.java` file and add a new case for the new function to `onMethodCall`:
 ```java
 @Override
-public void onMethodCall(MethodCall call, Result result) {
+public void onMethodCall(MethodCall call, MethodChannel.Result result) {
     switch (call.method) {
         case FUNCTION_OPEN_DOCUMENT:
         ...
@@ -349,7 +350,7 @@ public void onMethodCall(MethodCall call, Result result) {
 ```
 
 #### Option 3
-You would like the new function implemented for both version, and the functionality relies no further than a [`PTDocumentViewController`](https://www.pdftron.com/api/ios/Classes/PTDocumentViewController.html). Note that this option is only for convenience and easier maintainence, and you could always just use Option 1 and/or Option 2.
+You would like the new function implemented for both version. Note that this option is only for convenience and easier maintenance, and you could always just use Option 1 and/or Option 2.
 
 Open the `/android/src/main/java/com/pdftron/pdftronflutter/PluginUtils.java` file and add a new case for the new function to `onMethodCall`:
 
@@ -436,7 +437,7 @@ public void getPageCropBox(int pageNumber, MethodChannel.Result result) throws P
 ```
 
 #### Option 3
-You would like the new function implemented for both version, and the functionality relies no further than a [`PTDocumentViewController`](https://www.pdftron.com/api/ios/Classes/PTDocumentViewController.html).
+You would like the new function implemented for both version.
 
 In the same file `/android/src/main/java/com/pdftron/pdftronflutter/PluginUtils.java`, implement the new function:
 ```java
@@ -467,7 +468,7 @@ The actual implementation will depend on the actual functionality.
 
 ### 5. Push the code and integrate the updated source
 
-Now update your libary with the new code.
+Now update your library with the new code.
 
 The new function is now ready to use.
 
