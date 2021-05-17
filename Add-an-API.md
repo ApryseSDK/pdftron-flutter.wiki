@@ -5,4 +5,4 @@ platforms: android ios
 languages: xml javascript html objectivec java
 ---
 
-To add an API, follow the guide [for Android](https://www.pdftron.com/documentation/android/get-started/flutter/add-an-api/) or [for iOS](https://www.pdftron.com/documentation/ios/get-started/flutter/add-an-api
+To add an API, follow the guide [for Android](https://www.pdftron.com/documentation/android/get-started/flutter/add-an-api/) or [for iOS](https://www.pdftron.com/documentation/ios/get-started/flutter/add-an-api.
