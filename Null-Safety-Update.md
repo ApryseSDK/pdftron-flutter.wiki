@@ -1,6 +1,6 @@
 Support for [null safety](https://dart.dev/null-safety) is maintained in the [`publish-prep`](https://github.com/PDFTron/pdftron-flutter/tree/publish-prep) branch. Eventually, the branch will be merged into `master`.
 
-The steps below are for working with `publish-prep` and will continue to be applicable after the merge.
+**The steps below use `publish-prep`. After `publish-prep` is merged into `master`, replace all the steps with `master`.**
 
 ## Maintenance
 
@@ -52,6 +52,8 @@ For further examples, refer to the existing code and comments in `publish-prep`.
 Major updates to the library should be published on the Dart package manager [pub.dev](https://pub.dev/packages/pdftron_flutter). 
 
 ### Preparing to publish
+
+**The steps below are for working with `publish-prep`. After `publish-prep` is merged into `master`, replace all the steps with `master`.**
 
 Before publishing to pub.dev, ensure the following:
 
