@@ -57,11 +57,14 @@ Major updates to the library should be published on the Dart package manager [pu
 
 Before publishing to pub.dev, ensure the following:
 
-1. Your changes have been added to [`publish-prep`](https://github.com/PDFTron/pdftron-flutter/tree/publish-prep) branch. 
+1. All changes are made on the [`publish-prep`](https://github.com/PDFTron/pdftron-flutter/tree/publish-prep) branch.
 2. Package follows the [pubspec format](https://dart.dev/tools/pub/pubspec) and [proper layout conventions](https://dart.dev/tools/pub/package-layout).
 3. The [version number](https://dart.dev/tools/pub/publishing#publishing-prereleases) of the incoming change must be different from the latest version on pub.dev. Use `beta` until `publish-prep` has been merged into `master` (for example, `1.0.0-beta.2`). 
-4. Include the new version in CHANGELOG.md with a brief description of the changes. Follow the existing format of the CHANGELOG.md.
-5. The package meets pub.dev standards by performing a dry run in the terminal:  `dart pub publish --dry-run`.
+4. A brief description of the changes within the new version is included in CHANGELOG.md. Follow the existing format of the CHANGELOG.md.
+5. All Dart code is formatted to pub.dev's requirements. Run `flutter format .` to check whether this is true.
+6. The package meets pub.dev standards by performing a dry run in the terminal:  `dart pub publish --dry-run`.
+7. The pub points remain the same or increase. Run `dart pub global activate pana` or `flutter pub global activate pana` and then `pana` to check the points.
+8. Any updates to the branch due to the above commands should be pushed to the remote repo.
 
 ### Publishing a new version
 1. If you are signed in to pub.dev on a personal account, log out by running `dart pub logout`.
