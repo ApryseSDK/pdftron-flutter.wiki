@@ -64,7 +64,9 @@ Before publishing to pub.dev, ensure the following:
 5. The package meets pub.dev standards by performing a dry run in the terminal:  `dart pub publish --dry-run`.
 
 ### Publishing a new version
-1. Sign in to pub.dev as pubdev@pdftron.com.
-2. In terminal, run `dart pub publish` and then check pub.dev to ensure that it reflects the new update (may take a few minutes).
+1. If you are signed in to pub.dev on a personal account, log out by running `dart pub logout`.
+2. In terminal, run `dart pub publish`. 
+3. When prompted, sign in to pub.dev as pubdev@pdftron.com (Ask Shirley for the password).
+4. Check pub.dev to ensure that it reflects the new update (may take a few minutes).
 
 See [Dart: Publishing packages](https://dart.dev/tools/pub/publishing) for more information.
