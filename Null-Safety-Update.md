@@ -4,6 +4,15 @@ Support for [null safety](https://dart.dev/null-safety) is maintained in the [`p
 
 ## Maintenance
 
+### Updating `publish-prep` from `master`
+
+1. Checkout `publish-prep` branch.
+2. Update your Flutter version so that it is >=2.0.0. 
+3. In the terminal, run `flutter pub get` and `flutter packages get`.
+4. Merge `master` into `publish-prep`.
+5. Fix any merge conflicts that might arise.
+6. On the Dart side, go through each new API that was added in the merge. [If a variable is optional/nullable, write its type as `T?`](#coding-with-null-safety).
+
 ### Coding with Null Safety
 
 Null safety means that types cannot be null by default. If a variable is optional or can be null, you must write it as `T?`.
@@ -16,7 +25,7 @@ Null safety means that types cannot be null by default. If a variable is optiona
 * Optional fields of type `T` become `T?`.
 * If the field can be obtained from a JSON, using [`Annot.fromJson()`](https://github.com/PDFTron/pdftron-flutter/blob/master/lib/options.dart) or similar methods, it is automatically considered as optional.
 
-To learn about null safety, refer to [this article](https://dart.dev/null-safety/understanding-null-safety).
+To learn about null safety syntax and logic in detail, see [Understanding null safety](https://dart.dev/null-safety/understanding-null-safety).
 
 ### Dartdoc
 
