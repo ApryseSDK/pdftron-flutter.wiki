@@ -40,7 +40,15 @@ Dartdoc is used to create API documentation from the source code (similar to JSD
 
 To test Dartdoc locally:
 1. In the root directory, run `flutter pub global activate dartdoc` or `dart pub global activate dartdoc`.
-2. Run `dartdoc`.
+2. A warning may appear. If so, follow the warning's suggested fix. For example:
+```
+Warning: Pub installs executables into $HOME/.pub-cache/bin, which is not on your path.
+You can fix that by adding this to your shell's config file (.bashrc, .bash_profile, etc.):
+
+  export PATH="$PATH":"$HOME/.pub-cache/bin"
+```
+3. Run `dartdoc`.
+4. Open `pdftron-flutter/doc/api/index.html` in your browser.
 
 ### Example
 
