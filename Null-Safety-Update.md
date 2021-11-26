@@ -33,12 +33,12 @@ Dartdoc is used to create API documentation from the source code (similar to JSD
 
 **Note:** For the forseeable future, API.md is the official source of this library's API documentation, not Dartdoc comments.
 
-[Conventions](https://dart.dev/guides/language/effective-dart/documentation):
+Basics (see [full list of rules/conventions](https://dart.dev/guides/language/effective-dart/documentation)):
 * All lines in Dartdoc comments begin with `///`.
 * Make the first sentence of the comment its own paragraph.
 * Dartdoc supports markdown syntax, but it should not be heavily used within comments.
 
-To test Dartdoc locally:
+**To generate docs locally:**
 1. In the root directory, run `flutter pub global activate dartdoc` or `dart pub global activate dartdoc`.
 2. A warning may appear. If so, follow the warning's suggested fix. For example:
 ```
@@ -48,7 +48,12 @@ You can fix that by adding this to your shell's config file (.bashrc, .bash_prof
   export PATH="$PATH":"$HOME/.pub-cache/bin"
 ```
 3. Run `dartdoc`.
-4. Open `pdftron-flutter/doc/api/index.html` in your browser.
+4. Run the following command (an HTTP server is required to use the search function): 
+```
+dart pub global activate dhttpd
+dhttpd --path doc/api
+```
+5. Open `http://localhost:8080` in your browser.
 
 ### Example
 
